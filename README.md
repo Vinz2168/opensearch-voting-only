@@ -25,6 +25,7 @@ points, with no core changes. It is a clean-room implementation (see [DESIGN.md]
 
 | Plugin version | OpenSearch | JDK (build) |
 |---|---|---|
+| 3.10.1.0 | 3.10.1 | 21 |
 | 3.9.0.0 | 3.9.0 | 21 |
 | 3.10.0.0-SNAPSHOT | `main` (verified at d016718, 2026-10-09) | 21 |
 
@@ -48,7 +49,7 @@ ones. Data-only and coordinating-only nodes do not need it.
 
 ```bash
 ./gradlew bundlePlugin            # with JAVA_HOME pointing to a JDK 21
-bin/opensearch-plugin install file:///path/to/build/distributions/voting-only-3.9.0.0.zip
+bin/opensearch-plugin install file:///path/to/build/distributions/voting-only-3.10.1.0.zip
 ```
 
 ## Configuration
@@ -216,7 +217,7 @@ export JAVA_HOME=/path/to/jdk-21
 scripts/docker-rolling-restart.sh            # --rounds N, --keep
 ```
 
-The script builds the plugin and an image based on `opensearchproject/opensearch:3.9.0`
+The script builds the plugin and an image based on `opensearchproject/opensearch:3.10.1`
 (security disabled, for testing only), then starts [`docker/docker-compose.yml`](docker/docker-compose.yml)
 and runs:
 
@@ -228,17 +229,17 @@ and runs:
 
 In the background, `_cat/cluster_manager?local=true` is polled on every node twice a second, and
 the run fails if any node ever reports the tiebreaker as cluster manager. Example result
-(OpenSearch 3.9.0, Docker 29.7, macOS, 2 rounds):
+(OpenSearch 3.10.1, Docker 29.7, macOS, 2 rounds):
 
 ```
-12:15:56 [B1] os-full-1 is cluster manager and has index b-1
-12:16:15 [B2] os-full-1 is cluster manager and has index b-2
+10:50:06 [B1] os-full-1 is cluster manager and has index b-1
+10:50:28 [B2] os-full-1 is cluster manager and has index b-2
 name          node.role cluster_manager
 os-full-1     dim       *
-os-tiebreaker mv        -
 os-full-2     dim       -
-12:16:23 monitor samples: 212; tiebreaker temporary elections (I5) logged: 4
-12:16:23 PASSED: the voting-only tiebreaker never became the cluster manager
+os-tiebreaker mv        -
+10:50:36 monitor samples: 236; tiebreaker temporary elections (I5) logged: 3
+10:50:36 PASSED: the voting-only tiebreaker never became the cluster manager
 ```
 
 On Linux, OpenSearch needs `sudo sysctl -w vm.max_map_count=262144` first.

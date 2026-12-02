@@ -8,7 +8,7 @@
 
 buildscript {
     ext {
-        opensearch_version = System.getProperty("opensearch.version", "3.9.0")
+        opensearch_version = System.getProperty("opensearch.version", "3.10.1")
     }
 
     repositories {
@@ -74,7 +74,7 @@ test {
     include '**/*Tests.class'
 }
 
-// Same formatting rules as OpenSearch core (gradle/formatting.gradle and buildSrc/formatterConfig.xml of 3.9.0)
+// Same formatting rules as OpenSearch core (gradle/formatting.gradle and buildSrc/formatterConfig.xml of 3.10.1)
 def runningSpotlessTask = gradle.startParameter.taskNames.any { it.toLowerCase(Locale.ROOT).contains('spotless') }
 spotless {
     java {
