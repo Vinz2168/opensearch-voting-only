@@ -4,7 +4,7 @@
 # this file be licensed under the Apache-2.0 license or a
 # compatible open source license.
 
-ARG OPENSEARCH_VERSION=3.9.0
+ARG OPENSEARCH_VERSION=3.10.1
 FROM opensearchproject/opensearch:${OPENSEARCH_VERSION}
 
 COPY --chown=opensearch:opensearch plugin.zip /tmp/voting-only.zip

@@ -7,7 +7,14 @@ implementation are marked as such (§4 bootstrap exception, §10 test framework 
 `upstream/` (§10, §11).
 
 Target: OpenSearch 3.9.0 (latest 3.x release, tag `3.9.0`), JDK 21.
-Every extension point below was re-verified against that tag. The brief checked the same
+Every extension point below was re-verified against that tag.
+**Update 2026-12-02:** default build target moved to 3.10.1. The OpenSearch sources the
+plugin relies on (`cluster.coordination`, `cluster.node`, `discovery`, `plugins`,
+`transport`, `RepositoriesService`, the coordination test framework and the formatter
+config) were diffed between tags `3.9.0` and `3.10.1`: none of the hooks in §2 changed
+(only `JoinHelper`/`JoinTaskExecutor` internals and unrelated plugin interfaces, none used
+here). `./gradlew spotlessApply precommit check` (58 unit/coordination tests, 8 internal
+cluster tests) and the Docker 2 + 1 scenario pass on 3.10.1. The brief checked the same
 hooks on `main` at commit d016718; the build is additionally verified against `main`
 (§10).
 
